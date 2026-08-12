@@ -82,13 +82,19 @@ async function iniciar(){
 
         await scanner.pause();
 
+        let codigo = texto;
+
+        if (texto.includes("codigo=")) {
+          codigo = texto.split("codigo=")[1];
+        }
+
         document.getElementById("estado").innerText =
-          "Registrando " + texto + "...";
+          "Registrando " + codigo + "...";
 
         try{
 
           const r = await fetch(
-            URL_BASE + "?codigo=" + encodeURIComponent(texto)
+            URL_BASE + "?codigo=" + encodeURIComponent(codigo)
           );
 
           const t = await r.text();
